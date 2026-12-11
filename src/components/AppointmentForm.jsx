@@ -1,21 +1,27 @@
 import React, { useState } from 'react';
 
-const AppointmentForm = () => {
+const AppointmentForm = ({ doctorId, onSubmit }) => {
     const [formData, setFormData] = useState({ name: '', phone: '', date: '', time: '' });
+
+    const handleChange = (e) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+    };
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        alert('Appointment booked successfully!');
+        // Pasa los datos al componente padre
+        if (onSubmit) {
+            onSubmit(formData);
+        }
     };
 
     return (
-        <form onSubmit={handleSubmit}>
-            <h2>Book Appointment</h2>
-            <input type="text" placeholder="Name" required onChange={e => setFormData({...formData, name: e.target.value})} />
-            <input type="tel" placeholder="Phone Number" required onChange={e => setFormData({...formData, phone: e.target.value})} />
-            <input type="date" required onChange={e => setFormData({...formData, date: e.target.value})} />
-            <input type="time" required onChange={e => setFormData({...formData, time: e.target.value})} />
-            <button type="submit">Book</button>
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <input type="text" name="name" placeholder="Name" onChange={handleChange} required />
+            <input type="tel" name="phone" placeholder="Phone Number" onChange={handleChange} required />
+            <input type="date" name="date" onChange={handleChange} required />
+            <input type="time" name="time" onChange={handleChange} required />
+            <button type="submit">Book Appointment</button>
         </form>
     );
 };
